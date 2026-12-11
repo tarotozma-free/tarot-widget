@@ -2,8 +2,8 @@
 
 브랜드 색·로고·CTA만 바꿔서 쓰는 **‘오늘의 타로’ 위젯**입니다. iframe 한 줄로 카페24·아임웹·스마트스토어·노션·앱 웹뷰에 바로 삽입됩니다.
 
-- 랜딩 + 라이브 빌더: <https://sen3434-lab.github.io/b2b-tarot-widget/>
-- 위젯 단독: <https://sen3434-lab.github.io/b2b-tarot-widget/widget.html>
+- 랜딩 + 라이브 빌더: <https://tarotozma-free.github.io/tarot-widget/>
+- 위젯 단독: <https://tarotozma-free.github.io/tarot-widget/widget.html>
 
 ## 파일
 
@@ -37,7 +37,7 @@
 
 ```html
 <iframe
-  src="https://sen3434-lab.github.io/b2b-tarot-widget/widget.html?brand=MUSE%20BEAUTY&color=%23E11D74&cta_text=%EC%98%A4%EB%8A%98%EC%9D%98%20%ED%96%89%EC%9A%B4%20%EC%BB%AC%EB%9F%AC&cta_url=https%3A%2F%2Fozfortune.site"
+  src="https://tarotozma-free.github.io/tarot-widget/widget.html?brand=MUSE%20BEAUTY&color=%23E11D74&cta_text=%EC%98%A4%EB%8A%98%EC%9D%98%20%ED%96%89%EC%9A%B4%20%EC%BB%AC%EB%9F%AC&cta_url=https%3A%2F%2Fozfortune.site"
   width="100%" height="690"
   style="width:100%;max-width:440px;height:690px;border:0;border-radius:22px;display:block;margin:0 auto"
   title="오늘의 타로" loading="lazy"></iframe>
@@ -46,8 +46,8 @@
 자동 높이(권장):
 
 ```html
-<script src="https://sen3434-lab.github.io/b2b-tarot-widget/embed.js"></script>
-<div class="ozma-tarot" data-src="https://sen3434-lab.github.io/b2b-tarot-widget/widget.html?brand=MUSE%20BEAUTY"></div>
+<script src="https://tarotozma-free.github.io/tarot-widget/embed.js"></script>
+<div class="ozma-tarot" data-src="https://tarotozma-free.github.io/tarot-widget/widget.html?brand=MUSE%20BEAUTY"></div>
 ```
 
 ## 개인정보
