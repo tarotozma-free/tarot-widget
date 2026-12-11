@@ -411,15 +411,40 @@
     });
     return 0.2126*a[0] + 0.7152*a[1] + 0.0722*a[2];
   }
+  function hex(n) {
+    var h = Math.round(Math.max(0, Math.min(255, n))).toString(16);
+    return h.length === 1 ? "0" + h : h;
+  }
+
+  /* keep the brand colour readable on the chosen background:
+     too dark for a dark theme -> lift toward white, too light for a light theme -> deepen */
+  function readable(rgb, theme) {
+    var L = relLum(rgb);
+    var out = rgb.slice();
+    var t = 0;
+    if (theme === "dark") {
+      while (relLum(out) < 0.30 && t < 1) {
+        t += 0.08;
+        out = rgb.map(function (v) { return v + (255 - v) * t; });
+      }
+    } else {
+      while (relLum(out) > 0.62 && t < 1) {
+        t += 0.08;
+        out = rgb.map(function (v) { return v * (1 - t); });
+      }
+    }
+    return out.map(function (v) { return Math.round(v); });
+  }
+
   var rgb = hexToRgb(CFG.color);
-  var lum = relLum(rgb);
-  var onBrand = lum > 0.45 ? "#14101f" : "#ffffff";
+  var use = readable(rgb, CFG.theme);
+  var onBrand = relLum(use) > 0.45 ? "#14101f" : "#ffffff";
 
   var root = document.documentElement;
   root.setAttribute("data-theme", CFG.theme);
   root.setAttribute("data-lang", CFG.lang);
-  root.style.setProperty("--brand", "rgb(" + rgb.join(",") + ")");
-  root.style.setProperty("--brand-rgb", rgb.join(","));
+  root.style.setProperty("--brand", "rgb(" + use.join(",") + ")");
+  root.style.setProperty("--brand-rgb", use.join(","));
   root.style.setProperty("--on-brand", onBrand);
 
   document.getElementById("brandName").innerHTML =
