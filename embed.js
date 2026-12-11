@@ -25,7 +25,7 @@
     frame.setAttribute("allowtransparency", "true");
     frame.style.cssText =
       "width:100%;max-width:440px;height:" +
-      (el.getAttribute("data-height") || 690) +
+      (el.getAttribute("data-height") || 660) +
       "px;border:0;border-radius:" +
       (el.getAttribute("data-radius") || 22) +
       "px;display:block;margin:0 auto;background:transparent;color-scheme:normal";
