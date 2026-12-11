@@ -94,10 +94,10 @@
   }
   .headline span{color:var(--brand)}
 
-  .stage{position:relative;height:246px;perspective:1200px;z-index:1}
+  .stage{position:relative;height:258px;perspective:1200px;z-index:1}
   .card{
     position:absolute;inset:0;margin:auto;
-    width:168px;height:236px;
+    width:172px;height:248px;
     transform-style:preserve-3d;
     transition:transform .78s cubic-bezier(.2,.8,.2,1);
     cursor:pointer;
@@ -141,7 +141,8 @@
     text-transform:uppercase;
   }
   .front .sym{font-size:36px;line-height:1;margin:8px 0 6px}
-  .front .title{font-size:15px;font-weight:800;line-height:1.25;letter-spacing:-.01em;word-break:normal}
+  .front .title{font-size:15px;font-weight:800;line-height:1.24;letter-spacing:-.02em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .front .sub{font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-top:3px;word-break:normal}
   .front .kw{
     font-size:10.5px;font-weight:600;color:var(--brand);
     margin-top:5px;line-height:1.35;word-break:normal;
@@ -149,7 +150,7 @@
   .front .advice{
     font-size:11px;line-height:1.5;color:var(--muted);word-break:normal;
     margin-top:8px;
-    display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
   }
 
   .lucky{
@@ -213,9 +214,7 @@
   html[data-lang="en"] .headline{font-size:15px}
   html[data-lang="en"] .front .advice{-webkit-line-clamp:6}
 
-  @media (max-width:360px){
-    .stage{height:232px}
-    .card{width:152px;height:222px}
+  @media (max-width:330px){
     .front .sym{font-size:32px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -242,7 +241,8 @@
       <div class="face front">
         <div class="num" id="cardNum">0 · THE FOOL</div>
         <div class="sym" id="cardSym">✦</div>
-        <div class="title" id="cardTitle">바보 (The Fool)</div>
+        <div class="title" id="cardTitle">바보</div>
+        <div class="sub" id="cardSub">The Fool</div>
         <div class="kw" id="cardKw">새로운 시작 · 자유</div>
         <div class="advice" id="cardAdvice">완벽한 계획보다 가벼운 첫 걸음이 좋은 기회를 데려오는 날이에요.</div>
       </div>
@@ -479,9 +479,11 @@
   function paint(idx) {
     var card = CARDS[idx];
     var t = card[CFG.lang];
+    var m = String(t.title).match(/^(.*?)\s*\(([^)]+)\)\s*$/);
     document.getElementById("cardNum").textContent = card.num;
     document.getElementById("cardSym").textContent = card.symbol;
-    document.getElementById("cardTitle").textContent = t.title;
+    document.getElementById("cardTitle").textContent = m ? m[1] : t.title;
+    document.getElementById("cardSub").textContent = m ? m[2] : "";
     document.getElementById("cardKw").textContent = t.kw;
     document.getElementById("cardAdvice").textContent = t.advice;
     document.getElementById("swatch").style.background = card.color.hex;
