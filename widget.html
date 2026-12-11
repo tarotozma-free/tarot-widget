@@ -9,6 +9,8 @@
   :root{
     --brand:#6D28D9;
     --brand-rgb:109,40,217;
+    --accent:#6D28D9;
+    --accent-rgb:109,40,217;
     --on-brand:#ffffff;
     --bg:#0f0a1e;
     --surface:#ffffff;
@@ -83,8 +85,8 @@
   .lang-chip{
     margin-left:auto;flex:0 0 auto;
     font-size:10.5px;font-weight:700;letter-spacing:.08em;
-    color:var(--brand);
-    background:rgba(var(--brand-rgb),.12);
+    color:var(--accent);
+    background:rgba(var(--accent-rgb),.12);
     border-radius:999px;padding:5px 9px;
   }
   .headline{
@@ -92,7 +94,7 @@
     font-size:16px;font-weight:800;letter-spacing:-.01em;
     margin:2px 0 12px;
   }
-  .headline span{color:var(--brand)}
+  .headline span{color:var(--accent)}
 
   .stage{position:relative;height:258px;perspective:1200px;z-index:1}
   .card{
@@ -137,14 +139,14 @@
     text-align:center;
   }
   .front .num{
-    font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--brand);
+    font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--accent);
     text-transform:uppercase;
   }
   .front .sym{font-size:36px;line-height:1;margin:8px 0 6px}
   .front .title{font-size:15px;font-weight:800;line-height:1.24;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .front .sub{font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-top:3px;word-break:normal}
   .front .kw{
-    font-size:10.5px;font-weight:600;color:var(--brand);
+    font-size:10.5px;font-weight:600;color:var(--accent);
     margin-top:5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;
   }
   .front .advice{
@@ -188,7 +190,7 @@
     color:var(--on-brand);
     font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
     text-decoration:none;text-align:center;line-height:1.25;
-    box-shadow:0 12px 24px -12px rgba(var(--brand-rgb),.95);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 24px -12px rgba(var(--brand-rgb),.95);
     transition:transform .16s ease, filter .16s ease;
     cursor:pointer;
   }
@@ -202,7 +204,7 @@
     font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
     cursor:pointer;
   }
-  .draw-again:hover{color:var(--brand)}
+  .draw-again:hover{color:var(--accent)}
   .draw-again:disabled{opacity:.4;cursor:default}
 
   .credit{
@@ -438,13 +440,15 @@
 
   var rgb = hexToRgb(CFG.color);
   var use = readable(rgb, CFG.theme);
-  var onBrand = relLum(use) > 0.45 ? "#14101f" : "#ffffff";
+  var onBrand = relLum(rgb) > 0.45 ? "#14101f" : "#ffffff";
 
   var root = document.documentElement;
   root.setAttribute("data-theme", CFG.theme);
   root.setAttribute("data-lang", CFG.lang);
-  root.style.setProperty("--brand", "rgb(" + use.join(",") + ")");
-  root.style.setProperty("--brand-rgb", use.join(","));
+  root.style.setProperty("--brand", "rgb(" + rgb.join(",") + ")");
+  root.style.setProperty("--brand-rgb", rgb.join(","));
+  root.style.setProperty("--accent", "rgb(" + use.join(",") + ")");
+  root.style.setProperty("--accent-rgb", use.join(","));
   root.style.setProperty("--on-brand", onBrand);
 
   document.getElementById("brandName").innerHTML =
